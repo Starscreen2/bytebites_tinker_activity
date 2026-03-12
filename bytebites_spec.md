@@ -12,10 +12,78 @@ Candidate Classes:
 
 Transaction, Category, Customers, Food_Items
 
+
+' Classes definition
+```mermaid
+classDiagram
+  class Customer {
+    - customerId: int
+    - name: string
+    - purchaseHistory: List~Transaction~
+    --
+    + addTransaction(transaction: Transaction): void
+    + getPurchaseHistory(): List~Transaction~
+    + getName(): string
+  }
+
+  class FoodItem {
+    - itemId: int
+    - name: string
+    - price: double
+    - category: Category
+    - popularityRating: double
+    --
+    + getName(): string
+    + getPrice(): double
+    + getCategory(): Category
+    + getPopularityRating(): double
+    + setPopularityRating(rating: double): void
+  }
+
+  class Category {
+    - categoryId: int
+    - categoryName: string
+    --
+    + getCategoryName(): string
+    + equals(other: Category): boolean
+  }
+
+  class Transaction {
+    - transactionId: int
+    - customer: Customer
+    - selectedItems: List~FoodItem~
+    - totalCost: double
+    - transactionDate: Date
+    --
+    + addItem(item: FoodItem): void
+    + removeItem(item: FoodItem): void
+    + getSelectedItems(): List~FoodItem~
+    + calculateTotalCost(): double
+    + getTotalCost(): double
+    + getTransactionDate(): Date
+  }
+
+  class Menu {
+    - menuId: int
+    - allItems: List~FoodItem~
+    --
+    + addItem(item: FoodItem): void
+    + removeItem(item: FoodItem): void
+    + getAllItems(): List~FoodItem~
+    + filterByCategory(category: Category): List~FoodItem~
+    + searchItem(name: string): FoodItem
+  }
+
+  Customer "1" -- "0..*" Transaction : creates
+  Transaction "1" -- "1..*" FoodItem : contains
+  FoodItem "0..*" -- "1" Category : has
+  Menu "1" -- "0..*" FoodItem : manages
+```
+
 ## UML Class Diagram
 
 ```mermaid
----
+<!-- ---
 id: 0d63c258-3821-4c39-93e0-c4e40d658223
 ---
 classDiagram
@@ -124,5 +192,5 @@ classDiagram
     MealPlan "1" --> "0..1" ShoppingList : generates
     MealPlanEntry "0..*" --> "1" Recipe : references
 
-    ShoppingList "1" --> "1..*" ShoppingListItem : contains
+    ShoppingList "1" --> "1..*" ShoppingListItem : contains -->
 ```
