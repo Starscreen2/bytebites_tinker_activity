@@ -1,74 +1,170 @@
-@startuml ByteBites Backend System
+## UML Class Diagram
 
-!theme plain
-skinparam backgroundColor #FEFEFE
-skinparam classBackgroundColor #F0F0F0
-skinparam classBorderColor #333333
-skinparam arrowColor #333333
+```mermaid
+classDiagram
+    class User {
+        +int id
+        +string username
+        +string email
+        +string passwordHash
+        +string avatarUrl
+        +DateTime createdAt
+        +register()
+        +login()
+        +updateProfile()
+    }
 
-' Classes definition
-class Customer {
-  - customerId: int
-  - name: string
-  - purchaseHistory: List<Transaction>
-  --
-  + addTransaction(transaction: Transaction): void
-  + getPurchaseHistory(): List<Transaction>
-  + getName(): string
-}
+    class Recipe {
+        +int id
+        +string title
+        +string description
+        +int prepTimeMinutes
+        +int cookTimeMinutes
+        +int servings
+        +string difficulty
+        +string imageUrl
+        +DateTime createdAt
+        +getIngredients()
+        +getInstructions()
+        +getAverageRating()
+    }
 
-class FoodItem {
-  - itemId: int
-  - name: string
-  - price: double
-  - category: Category
-  - popularityRating: double
-  --
-  + getName(): string
-  + getPrice(): double
-  + getCategory(): Category
-  + getPopularityRating(): double
-  + setPopularityRating(rating: double): void
-}
+    class Ingredient {
+        +int id
+        +string name
+        +string unit
+        +float quantity
+    }
 
-class Category {
-  - categoryId: int
-  - categoryName: string
-  --
-  + getCategoryName(): string
-  + equals(other: Category): boolean
-}
+    class Instruction {
+        +int id
+        +int stepNumber
+        +string description
+        +string imageUrl
+    }
 
-class Transaction {
-  - transactionId: int
-  - customer: Customer
-  - selectedItems: List<FoodItem>
-  - totalCost: double
-  - transactionDate: Date
-  --
-  + addItem(item: FoodItem): void
-  + removeItem(item: FoodItem): void
-  + getSelectedItems(): List<FoodItem>
-  + calculateTotalCost(): double
-  + getTotalCost(): double
-  + getTransactionDate(): Date
-}
+    class Category {
+        +int id
+        +string name
+        +string description
+    }
 
-class Menu {
-  - menuId: int
-  - allItems: List<FoodItem>
-  --
-  + addItem(item: FoodItem): void
-  + removeItem(item: FoodItem): void
-  + getAllItems(): List<FoodItem>
-  + filterByCategory(category: Category): List<FoodItem>
-  + searchItem(name: string): FoodItem
-}
+    class Tag {
+        +int id
+        +string name
+    }
 
-' Relationships
-Customer "1" -- "0..*" Transaction : creates >
-Transaction "1" -- "1..*" FoodItem : contains >
-FoodItem "0..*" -- "1" Category : has >
-Menu "1" -- "0..*" FoodItem : manages >
+    class Review {
+        +int id
+        +int rating
+        +string comment
+        +DateTime createdAt
+    }
 
-@enduml
+    class MealPlan {
+        +int id
+        +string name
+        +Date startDate
+        +Date endDate
+        +addMeal()
+        +removeMeal()
+        +getShoppingList()
+    }
+
+    class MealPlanEntry {
+        +int id
+        +Date date
+        +string mealType
+    }
+
+    class ShoppingList {
+        +int id
+        +string name
+        +DateTime generatedAt
+        +markItemComplete()
+    }
+
+    class ShoppingListItem {
+        +int id
+        +string name
+        +float quantity
+        +string unit
+        +bool isChecked
+    }
+
+    User "1" --> "0..*" Recipe : creates
+    User "1" --> "0..*" Review : writes
+    User "1" --> "0..*" MealPlan : owns
+    User "0..*" --> "0..*" Recipe : saves/favorites
+
+    Recipe "1" --> "1..*" Ingredient : contains
+    Recipe "1" --> "1..*" Instruction : has
+    Recipe "0..*" --> "1..*" Category : belongs to
+    Recipe "0..*" --> "0..*" Tag : tagged with
+    Recipe "1" --> "0..*" Review : receives
+
+    MealPlan "1" --> "1..*" MealPlanEntry : contains
+    MealPlan "1" --> "0..1" ShoppingList : generates
+    MealPlanEntry "0..*" --> "1" Recipe : references
+
+    ShoppingList "1" --> "1..*" ShoppingListItem : contains
+```
+
+%% classDiagram
+%%     class Customer {
+%%         -int customerId
+%%         -string name
+%%         -List~Transaction~ purchaseHistory
+%%         +addTransaction(Transaction): void
+%%         +getPurchaseHistory(): List~Transaction~
+%%         +getName(): string
+%%     }
+
+%%     class FoodItem {
+%%         -int itemId
+%%         -string name
+%%         -double price
+%%         -Category category
+%%         -double popularityRating
+%%         +getName(): string
+%%         +getPrice(): double
+%%         +getCategory(): Category
+%%         +getPopularityRating(): double
+%%         +setPopularityRating(double): void
+%%     }
+
+%%     class Category {
+%%         -int categoryId
+%%         -string categoryName
+%%         +getCategoryName(): string
+%%         +equals(Category): boolean
+%%     }
+
+%%     class Transaction {
+%%         -int transactionId
+%%         -Customer customer
+%%         -List~FoodItem~ selectedItems
+%%         -double totalCost
+%%         -Date transactionDate
+%%         +addItem(FoodItem): void
+%%         +removeItem(FoodItem): void
+%%         +getSelectedItems(): List~FoodItem~
+%%         +calculateTotalCost(): double
+%%         +getTotalCost(): double
+%%         +getTransactionDate(): Date
+%%     }
+
+%%     class Menu {
+%%         -int menuId
+%%         -List~FoodItem~ allItems
+%%         +addItem(FoodItem): void
+%%         +removeItem(FoodItem): void
+%%         +getAllItems(): List~FoodItem~
+%%         +filterByCategory(Category): List~FoodItem~
+%%         +searchItem(string): FoodItem
+%%     }
+
+%%     Customer "1" --> "0..*" Transaction : creates
+%%     Transaction "1" --> "1..*" FoodItem : contains
+%%     FoodItem "0..*" --> "1" Category : has
+%%     Menu "1" --> "0..*" FoodItem : manages

@@ -15,6 +15,9 @@ Transaction, Category, Customers, Food_Items
 ## UML Class Diagram
 
 ```mermaid
+---
+id: 0d63c258-3821-4c39-93e0-c4e40d658223
+---
 classDiagram
     class User {
         +int id
